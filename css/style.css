@@ -1,0 +1,288 @@
+/*  RESET E CONFIGURAÇÕES GERAIS
+    */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Rolagem suave quando clica nos links internos */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b0f19; /* Azul ainda mais escuro para estética premium */
+    color: white;
+    line-height: 1.6;
+}
+
+/*    HEADER (Ajustado para evitar que a lista grude)
+*/
+header {
+    background: #111827;
+    padding: 25px 5%; /* Aumentado o padding vertical para dar respiro */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-bottom: 4px solid #facc15; /* Linha amarela característica do Brawl */
+}
+
+/* Estilo do Logo estilo Jogo */
+.logo h1 {
+    text-align: center;
+    font-family: 'Luckiest Guy', cursive; /* Fonte robusta de jogo */
+    color: #facc15;
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px; /* Garante que a lista abaixo não fique grudada */
+    text-shadow: 3px 3px 0px #000;
+}
+
+.logo h1 span {
+    color: #ffffff;
+}
+
+/* Navegação e Submenu (Correção Completa)
+  */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    list-style: none;
+}
+
+.menu li {
+    position: relative; /* Importante para o posicionamento do submenu */
+}
+
+.menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.menu a:hover {
+    background: #facc15;
+    color: #000;
+}
+
+.arrow {
+    font-size: 0.7rem;
+    margin-left: 6px;
+}
+
+/* Submenu flutuante (não empurra o layout) */
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: #1f2937;
+    border-top: 3px solid #facc15;
+    border-radius: 8px;
+    width: 160px;
+    list-style: none;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 10px 0;
+}
+
+/* Faz o submenu aparecer suavemente ao passar o mouse */
+.has-submenu:hover .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.submenu li a {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    border-radius: 0;
+    text-align: center;
+    justify-content: center;
+}
+
+.submenu li a:hover {
+    background: #374151;
+    color: #facc15;
+}
+
+/*HERO / BANNER (Efeito profissional na imagem)
+  */
+.hero {
+    position: relative;
+    height: 70vh; /* Ocupa 70% da altura da tela */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Tratando a imagem para cobrir o fundo sem distorcer */
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz a imagem cobrir toda a área proporcionalmente */
+    z-index: 1;
+}
+
+/* Filtro escuro sobre a imagem para dar leitura ao texto */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(11, 15, 25, 0.4) 0%, rgba(11, 15, 25, 1) 100%);
+    z-index: 2;
+}
+
+/* Texto sobre o banner */
+.hero-text {
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-text h2 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 3.8rem;
+    color: #facc15;
+    text-shadow: 4px 4px 0px #000;
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: #f1f5f9;
+    margin-bottom: 30px;
+}
+
+/* Botão de ação do banner */
+.btn-action {
+    display: inline-block;
+    padding: 14px 35px;
+    background: #ef4444; /* Vermelho Brawl */
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 50px;
+    border-bottom: 5px solid #b91c1c; /* Efeito 3D de botão */
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+    transition: all 0.1s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/*CONTEÚDO: EXPERIÊNCIA DE JOGO*/
+.game-experience {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.experience-content {
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 40px;
+    border-left: 6px solid #3b82f6; /* Detalhe azul lateral */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.experience-content h2 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2.2rem;
+    color: #3b82f6;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.experience-content p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/*SEÇÃO DE CARDS*/
+.cards-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 2.5rem;
+    color: #facc15;
+    text-shadow: 3px 3px 0px #000;
+    margin-bottom: 40px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: #111827;
+    border: 3px solid #1f2937;
+    border-radius: 16px;
+    padding: 30px 25px;
+    text-align: left;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #facc15;
+    box-shadow: 0 15px 30px rgba(250, 204, 21, 0.2);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 0.95rem}
+    /* Correção do seletor card p existente */
+.card p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
