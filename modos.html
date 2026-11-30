@@ -3,68 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia de fãs de Brawl Stars: personagens, modos, dicas e um quiz para testar seus conhecimentos.">
     <title>Modos de Jogo - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
+
 </head>
 <body>
-
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header>
-        <div class="logo">
-            <h1>BRAWL STARS <span>GUIDE</span></h1>
-        </div>
-        <nav>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li class="has-submenu">
-                    <a href="#">Guias <span class="arrow">▼</span></a>
-                    <ul class="submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
                         <li><a href="brawlers.html">Brawlers</a></li>
                         <li><a href="dicas.html">Dicas</a></li>
                         <li><a href="tierlist.html">Tier List</a></li>
                     </ul>
                 </li>
-                <li><a href="modos.html">Modos</a></li>
+                <li><a href="modos.html" aria-current="page">Modos</a></li>
                 <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
                 <li><a href="eventos.html">Eventos</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
             </ul>
         </nav>
     </header>
-
-    <main>
+    <main id="conteudo">
         <section class="cards-section">
             <h2 class="section-title">Modos de Jogo</h2>
-            <div class="cards-container">
-
-                <article class="card">
-                    <img src="img/combate.jfif" alt="Modo combate" class="card-img">
-                    
-                    <h3>Combate</h3>
-                    <p>O clássico Battle Royale! Jogue sozinho ou em dupla. Sobreviva contra outros competidores em uma arena que encolhe constantemente devido a uma nuvem de gás tóxico. O último sobrevivente vence!</p>
+            <p class="section-intro">Um objetivo diferente em cada arena. Conheça os modos e escolha sua estratégia.</p>
+            <p class="source-note">A disponibilidade e as regras específicas podem variar com a rotação de eventos do jogo. Ícones do catálogo Brawlify.</p>
+            <div class="cards-container modes-grid">
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000006.png" alt="Ícone do modo Combate Solo" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Sobrevivência</p><h3>Combate Solo</h3><p>Entre na arena por conta própria, colete cubos de poder e cuide do gás que reduz a área segura. O último sobrevivente vence.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Evite confrontos sem vantagem e mantenha uma rota de fuga.</p>
                 </article>
-
-                <article class="card">
-                    <img src="img/pique_gema2.jfif" alt="Modo pique-gema" class="card-img">
-                    
-                    <h3>Pique-Gema</h3>
-                    <p>Uma batalha estratégica 3v3! O objetivo é coletar e segurar 10 gemas que brotam do centro do mapa. Mantenha o controle da área e proteja seus aliados carregados de gemas até o cronômetro zerar.</p>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000009.png" alt="Ícone do modo Combate Duplo" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Sobrevivência em dupla</p><h3>Combate Duplo</h3><p>Sobreviva com um parceiro e proteja sua dupla até o fim da partida. A equipe que permanecer na arena vence.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Fiquem próximos para trocar dano e proteger um ao outro.</p>
                 </article>
-
-                <article class="card">
-                    <img src="img/fut_brawl.jfif" alt="Modo futebrawl" class="card-img">
-                    
-                    <h3>Fute-Brawl</h3>
-                    <p>Futebol com armas e poderes! Leve a bola até o gol adversário enquanto elimina os oponentes. O primeiro time a marcar dois gols — ou quem tiver mais gols quando o tempo acabar — garante a vitória.</p>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000000.png" alt="Ícone do modo Pique-Gema" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Objetivo em equipe</p><h3>Pique-Gema</h3><p>Colete e mantenha pelo menos 10 gemas com sua equipe até o fim da contagem. Proteja o portador das gemas e controle o centro.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Com muitas gemas, priorize sobreviver em vez de perseguir inimigos.</p>
                 </article>
-
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000005.png" alt="Ícone do modo Fute-Brawl" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Esporte em equipe</p><h3>Fute-Brawl</h3><p>Leve a bola até o gol adversário. Marcar dois gols garante a vitória; ao fim do tempo, vence a equipe com mais gols, se não houver empate.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Passe a bola e abra espaço com sua equipe antes de tentar o gol.</p>
+                </article>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000002.png" alt="Ícone do modo Roubo" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Ataque e defesa</p><h3>Roubo</h3><p>Ataque o cofre adversário enquanto protege o seu. Destruir o cofre inimigo é o objetivo principal da partida.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Equilibre a pressão no cofre com a defesa das rotas.</p>
+                </article>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000003.png" alt="Ícone do modo Caça-Estrelas" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Eliminações em equipe</p><h3>Caça-Estrelas</h3><p>Elimine adversários para acumular estrelas. Quanto maior sua recompensa, mais importante se torna manter uma posição segura.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Evite entregar uma vantagem de estrelas em uma troca arriscada.</p>
+                </article>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000017.png" alt="Ícone do modo Zona Estratégica" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Controle de área</p><h3>Zona Estratégica</h3><p>Ocupe as zonas indicadas para acumular progresso. Expulse os adversários e mantenha presença no objetivo com sua equipe.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Controle os acessos à zona em vez de lutar longe dela.</p>
+                </article>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000020.png" alt="Ícone do modo Nocaute" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Rodadas sem reaparecimento</p><h3>Nocaute</h3><p>Elimine a equipe adversária para vencer a rodada. Quem é eliminado espera a próxima rodada para voltar à arena.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Preserve sua vida e coordene os ataques com os aliados.</p>
+                </article>
+                <article class="card mode-card">
+                    <div class="mode-art"><img src="img/modos/48000024.png" alt="Ícone do modo Duelos" width="120" height="120" loading="lazy"></div>
+                    <p class="eyebrow">Confronto individual</p><h3>Duelos</h3><p>Monte um trio de brawlers para enfrentar outro jogador em confrontos individuais. Cada derrota leva seu próximo personagem à arena.</p>
+                    <p class="mode-tip"><strong>Dica de arena:</strong> Escolha brawlers que cubram as fraquezas uns dos outros.</p>
+                </article>
             </div>
         </section>
     </main>
-
-    <footer>
-        <p>&copy; 2026 Brawl Stars Guide. Todos os modos do jogo e atualizações constantes.</p>
-    </footer>
-
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
 </body>
 </html>

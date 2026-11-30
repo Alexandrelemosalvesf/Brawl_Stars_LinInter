@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia de fãs de Brawl Stars: personagens, modos, dicas e um quiz para testar seus conhecimentos.">
+    <title>Minha Conta - Brawl Stars Guide</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
+    <script src="js/login.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
+                        <li><a href="brawlers.html">Brawlers</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="tierlist.html">Tier List</a></li>
+                    </ul>
+                </li>
+                <li><a href="modos.html">Modos</a></li>
+                <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" aria-current="page" data-login-link>Entrar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="conteudo" class="account-page">
+        <section class="account-section" aria-labelledby="login-title">
+            <div class="account-intro"><p class="eyebrow">Seu espaço na arena</p><h2 id="login-title" class="section-title">Entre para o time</h2><p>Crie seu perfil de fã e continue explorando o guia.</p><img src="img/brawlers/16000000.png" alt="Shelly, pronta para a arena" width="200" height="200"></div>
+            <div class="account-panel">
+                <p class="notice">Conta de demonstração: os dados ficam apenas neste navegador. Não é uma conta do Brawl Stars ou Supercell ID. Use uma senha exclusiva para este projeto.</p>
+                <noscript><p class="notice">Ative o JavaScript para criar uma conta e entrar.</p></noscript>
+                <div id="account-forms" hidden>
+                    <div class="account-tabs" role="group" aria-label="Acesso à conta">
+                        <button id="show-login" class="button-secondary" type="button" aria-pressed="true" aria-controls="login-form">Entrar</button>
+                        <button id="show-register" class="button-secondary" type="button" aria-pressed="false" aria-controls="register-form">Criar conta</button>
+                    </div>
+                    <form id="login-form">
+                        <h3>Acesse sua conta local</h3>
+                        <div class="field"><label for="login-email">E-mail</label><input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+                        <div class="field"><label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required></div>
+                        <button class="button-primary" type="submit">Entrar na conta</button>
+                    </form>
+                    <form id="register-form" hidden>
+                        <h3>Crie seu perfil</h3>
+                        <div class="field"><label for="register-name">Nome de jogador</label><input id="register-name" name="name" autocomplete="nickname" minlength="2" maxlength="30" required></div>
+                        <div class="field"><label for="register-email">E-mail</label><input id="register-email" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+                        <div class="field"><label for="register-password">Senha</label><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-help" required><small id="password-help">Use pelo menos 8 caracteres.</small></div>
+                        <div class="field"><label for="register-confirm">Confirme a senha</label><input id="register-confirm" name="confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+                        <button class="button-primary" type="submit">Criar minha conta</button>
+                    </form>
+                </div>
+                <div id="account-profile" hidden>
+                    <h3 id="account-heading" tabindex="-1">Bem-vindo à arena, <span id="account-name"></span>!</h3>
+                    <p id="account-email"></p><p>Sua sessão local está ativa nesta aba por até 24 horas.</p>
+                    <div class="account-actions"><a class="button-primary" href="quiz.html">Jogar o quiz</a><button id="account-logout" class="button-secondary" type="button">Sair da conta</button></div>
+                </div>
+                <p id="account-message" class="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
+                <p class="source-note">O cadastro continua salvo após fechar a aba; a sessão termina ao fechar a aba ou sair. Limpar os dados do navegador remove as contas locais. Não há recuperação por e-mail.</p>
+            </div>
+        </section>
+    </main>
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
+</body>
+</html>

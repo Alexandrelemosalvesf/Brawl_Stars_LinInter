@@ -1,0 +1,33 @@
+{
+  "checkedOn": "2026-11-30",
+  "note": "Complementos conferidos nas páginas individuais do Brawlify; ausentes do snapshot da API.",
+  "list": [
+    {
+      "id": 16000111,
+      "name": "Thunder Frogs",
+      "released": true,
+      "class": { "id": 4, "name": "Artillery" },
+      "rarity": { "id": 6, "name": "Legendary", "color": "#fff11e" },
+      "descriptionPt": "Os sapos saltam e criam uma área triangular de eletricidade. Com o Super, unem-se em um sapo gigante que pode saltar três vezes.",
+      "link": "https://brawlify.com/brawlers/16000111"
+    },
+    {
+      "id": 16000112,
+      "name": "Rey",
+      "released": true,
+      "class": { "id": 3, "name": "Marksman" },
+      "rarity": { "id": 5, "name": "Mythic", "color": "#fe5e72" },
+      "descriptionPt": "Marca adversários com seus ataques e causa mais dano conforme a marca se completa. Seu Super prepara disparos contra inimigos visíveis ao alcance.",
+      "link": "https://brawlify.com/brawlers/16000112"
+    },
+    {
+      "id": 16000113,
+      "name": "Ruby",
+      "released": true,
+      "class": { "id": 1, "name": "Damage Dealer" },
+      "rarity": { "id": 5, "name": "Mythic", "color": "#fe5e72" },
+      "descriptionPt": "Dispara duas cartas em uma trajetória em forma de oito. Seu Super cria uma área preenchida por projéteis giratórios que atingem os inimigos.",
+      "link": "https://brawlify.com/brawlers/16000113"
+    }
+  ]
+}

@@ -6,19 +6,19 @@
     <title>Eventos - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header>
-        <div class="logo">
-            <h1>BRAWL STARS <span>GUIDE</span></h1>
-        </div>
-        <nav>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li class="has-submenu">
-                    <a href="#">Guias <span class="arrow">▼</span></a>
-                    <ul class="submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
                         <li><a href="brawlers.html">Brawlers</a></li>
                         <li><a href="dicas.html">Dicas</a></li>
                         <li><a href="tierlist.html">Tier List</a></li>
@@ -26,42 +26,42 @@
                 </li>
                 <li><a href="modos.html">Modos</a></li>
                 <li><a href="curiosidades.html">Curiosidades</a></li>
-                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="eventos.html" aria-current="page">Eventos</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
         <section class="cards-section">
             <h2 class="section-title">Eventos Especiais</h2>
             <div class="cards-container">
 
                 <div class="card">
                     <div class="card-icon">🏆</div>
-                    <h3>Combate do Milhão</h3>
-                    <p>Eventos semanais competitivos onde você pode faturar montantes absurdos de moedas e ouro ao quebrar cofres ou vencer partidas seguidas sem derrotas.</p>
+                    <h3>Desafios Especiais</h3>
+                    <p>Eventos e desafios podem trazer regras e recompensas próprias. Consulte a aba de eventos dentro do jogo para conferir o que está disponível e os requisitos de cada desafio.</p>
                 </div>
 
                 <div class="card">
                     <div class="card-icon">👾</div>
-                    <h3>Modos de Fim de Semana</h3>
-                    <p>Modos PvE cooperativos como o Todos Contra Um, Caos Cibernético e Robô Chefão, onde você e seu clã enfrentam hordas de robôs controlados pelo jogo!</p>
+                    <h3>Eventos Cooperativos</h3>
+                    <p>O histórico do jogo inclui modos como Todos Contra Um e Caos Cibernético, com desafios contra inimigos controlados pelo jogo. A presença desses eventos depende da programação de cada atualização.</p>
                 </div>
 
                 <div class="card">
                     <div class="card-icon">👑</div>
                     <h3>Mega Brawler</h3>
-                    <p>Um modo assimétrico divertido onde um jogador do lobby se torna um gigante ultra poderoso enquanto outros 5 brawlers se unem para derrubá-lo.</p>
+                    <p>Um exemplo de evento especial do jogo: um jogador assume o papel de um gigante poderoso enquanto os outros tentam derrotá-lo. Verifique no jogo se o evento está disponível na temporada.</p>
                 </div>
 
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Brawl Stars Guide. Não perca as temporadas e eventos!</p>
-    </footer>
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
 
 </body>
 </html>

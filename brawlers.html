@@ -1,91 +1,1182 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guia de fãs de Brawl Stars: personagens, modos, dicas e um quiz para testar seus conhecimentos.">
     <title>Brawlers - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
+    <script src="js/brawlers.js" defer></script>
 </head>
 <body>
-
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header>
-        <div class="logo">
-            <h1>BRAWL STARS <span>GUIDE</span></h1>
-        </div>
-        <nav>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li class="has-submenu">
-                    <a href="#">Guias <span class="arrow">▼</span></a>
-                    <ul class="submenu">
-                        <li><a href="brawlers.html">Brawlers</a></li>
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
+                        <li><a href="brawlers.html" aria-current="page">Brawlers</a></li>
                         <li><a href="dicas.html">Dicas</a></li>
                         <li><a href="tierlist.html">Tier List</a></li>
                     </ul>
                 </li>
                 <li><a href="modos.html">Modos</a></li>
                 <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
                 <li><a href="eventos.html">Eventos</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
             </ul>
         </nav>
     </header>
-
     <section class="hero page-hero">
         <div class="hero-overlay"></div>
-        <img src="img/imagem_brawlers03.jpg" alt="Todos os Brawlers" class="hero-bg">
-        
-        <div class="hero-text">
-            <h2>Conheça os Brawlers</h2>
-            <p>Cada personagem possui um estilo de jogo único. Encontre o seu favorito e domine a arena!</p>
-        </div>
+        <img src="img/brawl1.jpg" alt="Universo Brawl Stars" class="hero-bg">
+        <div class="hero-text"><h2>Conheça os Brawlers</h2><p>Cada personagem tem seu estilo. Encontre o seu favorito e domine a arena!</p></div>
     </section>
+    <main id="conteudo">
+        <section class="cards-section" aria-labelledby="gallery-title">
+            <h2 id="gallery-title" class="section-title">Galeria de Personagens</h2>
+            <p class="section-intro">111 brawlers do catálogo e um personagem temporário no arquivo. Explore os retratos, raridades e estilos de jogo.</p>
+            <p class="source-note">Catálogo conferido em 30/11/2026 com <a href="https://brawlapi.com/">BrawlAPI</a> e <a href="https://brawlify.com/brawlers">Brawlify</a>. As dicas resumem cada classe; a história original está disponível em inglês.</p>
+            <div class="filter-panel">
+                <div class="field"><label for="brawler-search">Buscar brawler</label><input id="brawler-search" type="search" placeholder="Ex.: Shelly, Spike, Ruby" autocomplete="off"></div>
+                <div class="field"><label for="brawler-rarity">Raridade</label><select id="brawler-rarity"><option value="">Todas</option><option value="1">Inicial</option><option value="2">Raro</option><option value="3">Super-raro</option><option value="4">Épico</option><option value="5">Mítico</option><option value="6">Lendário</option><option value="7">Ultra lendário</option></select></div>
+                <div class="field"><label for="brawler-class">Classe</label><select id="brawler-class"><option value="">Todas</option><option value="1">Destruidor</option><option value="2">Tanque</option><option value="3">Tiro preciso</option><option value="4">Artilharia</option><option value="5">Controle</option><option value="6">Algoz</option><option value="7">Suporte</option></select></div>
+                <button id="brawler-clear" class="button-secondary" type="button">Limpar filtros</button>
+            </div>
+            <noscript><p class="notice">Ative o JavaScript para usar os filtros. A galeria completa continua disponível abaixo.</p></noscript>
+            <p id="brawler-count" class="result-count" role="status" aria-live="polite">112 brawlers</p>
+            <p id="brawler-empty" class="notice" hidden>Nenhum brawler encontrado. Tente outro nome ou limpe os filtros.</p>
+            <div class="cards-container brawlers-grid">
+                <article id="brawler-16000027" class="card brawler-card" data-brawler="8-Bit" data-rarity="3" data-class="1">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000027.png" alt="8-Bit" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>8-Bit</h3>
 
-    <main>
-        <section class="cards-section">
-            <h2 class="section-title">Galeria de Personagens</h2>
-            <div class="cards-container">
-
-                <article class="card">
-                    <img src="img/shelly.png" alt="Shelly" class="card-img brawler-avatar">
-                    <div class="card-badge comum">Comum</div>
-                    <h3>Shelly</h3>
-                    <p><strong>Classe:</strong> Destruidora</p>
-                    <p class="brawler-desc">A pioneira da arena. Dispara rajadas de chumbo grosso com a sua espingarda. O seu Super destrói coberturas e empurra os inimigos para trás!</p>
-                </article>
-
-                <article class="card">
-                    <img src="img/colt_imagem.jfif" alt="Colt" class="card-img brawler-avatar">
-                    <div class="card-badge comum">Comum</div>
-                    <h3>Colt</h3>
                     <p><strong>Classe:</strong> Destruidor</p>
-                    <p class="brawler-desc">Armado com duas pistolas de longo alcance, Colt dispara rajadas extremamente precisas capazes de perfurar até os oponentes mais blindados.</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">An arcade game famous for its brutal difficulty, 8-Bit always hated its players. Now that it&#39;s missing one of its guns, it&#39;s angrier than ever before.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000027">Ver ficha no Brawlify</a>
                 </article>
+                <article id="brawler-16000095" class="card brawler-card" data-brawler="Alli" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000095.png" alt="Alli" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Alli</h3>
 
-                <article class="card">
-                    <img src="img/leon.png" alt="Leon" class="card-img brawler-avatar">
-                    <div class="card-badge lendario">Lendário</div>
-                    <h3>Leon</h3>
                     <p><strong>Classe:</strong> Algoz</p>
-                    <p class="brawler-desc">O mestre do stealth. Atira lâminas rápidas e usa o seu Super para ficar completamente invisível por alguns segundos, surpreendendo as suas presas.</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Alli is the shy mechanic of the Love Swamp. She loves to get her hands dirty, by either fixing broken machines or... mercilessly stalking other Brawlers. If you&#39;re walking home late at night and hear an odd noise, it&#39;s probably Alli trying to say hello.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000095">Ver ficha no Brawlify</a>
                 </article>
+                <article id="brawler-16000040" class="card brawler-card" data-brawler="Amber" data-rarity="6" data-class="5">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000040.png" alt="Amber" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Amber</h3>
 
-                <article class="card">
-                    <img src="img/spike.jfif" alt="Spike" class="card-img brawler-avatar">
-                    <div class="card-badge lendario">Lendário</div>
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Amber brings the heat, literally! She&#39;s overconfident about her fire abilities despite being a bit of a klutz. With her, it&#39;s spectacle first, and safety last.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000040">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000079" class="card brawler-card" data-brawler="Angelo" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000079.png" alt="Angelo" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Angelo</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Angelo is the Love Swamp&#39;s resident cupid-turned-mosquito. They buzz around the canals looking for lovebirds to dazzle with their irresistible charm, even if those require a little extra, pointy incentive.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000079">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000051" class="card brawler-card" data-brawler="Ash" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000051.png" alt="Ash" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Ash</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Ash has the thankless job of keeping the park clean. He&#39;s climbed into a trash can to protect himself from broken glass and rat bites. It makes him grumpy!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000051">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000006" class="card brawler-card" data-brawler="Barley" data-rarity="2" data-class="4">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000006.png" alt="Barley" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Barley</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A bartending robot designed to mix drinks and banter with patrons, Barley also makes sure to keep his bar clean, to the detriment of anyone who makes a mess.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000006">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000029" class="card brawler-card" data-brawler="Bea" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000029.png" alt="Bea" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Bea</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bea spends her day watching bugs as they go about their lives, imagining what they&#39;d say if she could understand them... or even what it&#39;s like to be one.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000029">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000046" class="card brawler-card" data-brawler="Belle" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000046.png" alt="Belle" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Belle</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">The leader of the notorious Goldarm Gang, Belle is after more than money. She wants to find out the truth behind Starr Park and bring it down!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000046">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000082" class="card brawler-card" data-brawler="Berry" data-rarity="4" data-class="7">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000082.png" alt="Berry" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Berry</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Working at Mandy&#39;s Candy Shop, what could go wrong? EVERYTHING! Luckily, Berry has the patience and toughness of a workhorse. He seems to hate every second of his job, but at the end of his shift, you might catch a brief smile.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000082">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000026" class="card brawler-card" data-brawler="Bibi" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000026.png" alt="Bibi" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Bibi</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bibi is a tough punk with a baseball bat and an attitude to match. She&#39;s a bit of a nerd too, but she&#39;d never show it. She&#39;s got an image to maintain!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000026">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000014" class="card brawler-card" data-brawler="Bo" data-rarity="4" data-class="5">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000014.png" alt="Bo" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Bo</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bo has survived in the Rumble Jungle for a long time. It&#39;s all the more impressive considering he&#39;s been using toys he got on sale from the Gift Shop.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000014">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000106" class="card brawler-card" data-brawler="Bolt" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000106.png" alt="Bolt" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Bolt</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bolt is a toy from the Battle Bumperz line, designed to deal damage by rolling into things! He was built to battle, but always wanted to be a race car, so he reaches dangerous speeds to live out his dreams. Don&#39;t get in his way!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000106">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000058" class="card brawler-card" data-brawler="Bonnie" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000058.png" alt="Bonnie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Bonnie</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bonnie is a bundle of uncontrollable and totally destructive energy. Her dream is to be fired from her cannon, all the way to the moon!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000058">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000003" class="card brawler-card" data-brawler="Brock" data-rarity="2" data-class="3">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000003.png" alt="Brock" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Brock</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Brock is a smack-talking video game enthusiast. His big attitude hides a more introverted personality, but he&#39;ll still do whatever it takes to win!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000003">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000002" class="card brawler-card" data-brawler="Bull" data-rarity="2" data-class="2">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000002.png" alt="Bull" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Bull</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Bull isn&#39;t as carefree as he was in his youth, but just because his rowdy days are behind him doesn&#39;t mean he won&#39;t still crush someone who&#39;s asking for it.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000002">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000062" class="card brawler-card" data-brawler="Buster" data-rarity="5" data-class="2">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000062.png" alt="Buster" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Buster</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Buster took a film projector from the movie theater where he works so he can play around with it like a prop. It&#39;s dangerous and highly unprofessional!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000062">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000049" class="card brawler-card" data-brawler="Buzz" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000049.png" alt="Buzz" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Buzz</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Buzz is a lifeguard at the Velocirapids water park and a real stickler for the rules. He clearly enjoys wielding the tiny bit of authority he has to the greatest degree possible.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000049">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000088" class="card brawler-card" data-brawler="Buzz Lightyear" data-rarity="6" data-class="1">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000088.png" alt="Buzz Lightyear" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Buzz Lightyear</h3>
+                    <p class="archive-label">Personagem temporário · arquivo</p>
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Buzz Lightyear has arrived in Starr Park! Starting his journey with an accidental delivery to the Gift Shop, Buzz has since been impressing Brawlers with his three different Brawling modes!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000088">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000042" class="card brawler-card" data-brawler="Byron" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000042.png" alt="Byron" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Byron</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Byron has invented many concoctions and tinctures that heal or harm in various ways.... but most of them fall into the harming category</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000042">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000025" class="card brawler-card" data-brawler="Carl" data-rarity="3" data-class="1">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000025.png" alt="Carl" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Carl</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Carl is a mining robot who&#39;s fascinated by rocks and stones of all kinds. Don&#39;t let him get started on his latest obsession: the effects of Gems!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000025">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000074" class="card brawler-card" data-brawler="Charlie" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000074.png" alt="Charlie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Charlie</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Itsy bitsy Charlie Put on a crazy show She let down her hair And made off with all your dough In came the crowd It filled up the circus tent So Charlie weaved away while Taking every cent!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000074">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000063" class="card brawler-card" data-brawler="Chester" data-rarity="6" data-class="1">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000063.png" alt="Chester" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Chester</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Chester makes vicious fun of anyone in sight, trying to get under their skin. The more hate he gets, the better... especially if that hater is Mandy!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000063">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000073" class="card brawler-card" data-brawler="Chuck" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000073.png" alt="Chuck" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Chuck</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Once a brilliant maestro, now a train conductor, Chuck traded the symphonies of the concert halls for the cacophonies of the Ghost Station, all in the hope of discovering the next big thing in music!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000073">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000083" class="card brawler-card" data-brawler="Clancy" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000083.png" alt="Clancy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Clancy</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">There&#39;s no turning back with Clancy (unless Hank orders him to). He&#39;s fully embraced his fake crustacean life and will do anything for his comrades.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000083">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000039" class="card brawler-card" data-brawler="Colette" data-rarity="4" data-class="1">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000039.png" alt="Colette" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Colette</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Colette has collected every single figurine, plushie, and toy of every single Brawler. Is she obsessed? Yes. But has she lost touch with reality? Also yes.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000039">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000001" class="card brawler-card" data-brawler="Colt" data-rarity="2" data-class="1">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000001.png" alt="Colt" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Colt</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Armado com duas pistolas, dispara rajadas de longo alcance. Mire com cuidado para acertar a sequência completa.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000001">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000070" class="card brawler-card" data-brawler="Cordelius" data-rarity="6" data-class="6">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000070.png" alt="Cordelius" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Cordelius</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Gardener and caretaker of the Enchanted Forest. Obsesses over mushrooms and is hostile towards strangers.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000070">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000109" class="card brawler-card" data-brawler="Cosmo" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000109.png" alt="Cosmo" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Cosmo</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Cosmo is the lead astronomer at Starr Park&#39;s Observatory. Besides teaching visitors about the universe, he is constantly gazing at the stars searching for something...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000109">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000012" class="card brawler-card" data-brawler="Crow" data-rarity="6" data-class="6">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000012.png" alt="Crow" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Crow</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Crow trusts no one and keeps to himself. The most anyone knows about him is that he&#39;s often found at the diner, hanging out with Bull and Bibi.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000012">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000104" class="card brawler-card" data-brawler="Damian" data-rarity="5" data-class="2">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000104.png" alt="Damian" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Damian</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Damian LOVES to make noise. He fronts a band with his brother, Draco, but music puts him into an uncontrollable rage, where he destroys anything in sight! His shows usually end with him smashing everything near the stage… including other Brawlers.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000104">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000018" class="card brawler-card" data-brawler="Darryl" data-rarity="3" data-class="2">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000018.png" alt="Darryl" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Darryl</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Darryl put on the pirate captain&#39;s hat in a bid to avoid work, but now he&#39;s forced to defend his ship! Who knew being in charge took actual effort?</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000018">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000071" class="card brawler-card" data-brawler="Doug" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000071.png" alt="Doug" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Doug</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Doug&#39;s hot dogs will extend your friends&#39; shelf life.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000071">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000080" class="card brawler-card" data-brawler="Draco" data-rarity="6" data-class="2">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000080.png" alt="Draco" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Draco</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Riding his inflatable dragon and setting off fireworks, Draco promises a show-stopping finale every night. With his electric guitar blaring and his flame-spewing ride rocking the crowd, he turns the fantasy up to eleven!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000080">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000009" class="card brawler-card" data-brawler="Dynamike" data-rarity="3" data-class="4">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000009.png" alt="Dynamike" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Dynamike</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Dynamike is an old miner and prospector who&#39;s become obsessed with explosions. Nothing makes him happier than a big boom!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000009">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000043" class="card brawler-card" data-brawler="Edgar" data-rarity="4" data-class="6">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000043.png" alt="Edgar" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Edgar</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Edgar believes nobody understands him. Certainly not his mom, who thinks he&#39;s going through a phase. Only he knows the darkness in his soul is eternal.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000043">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000010" class="card brawler-card" data-brawler="El Primo" data-rarity="2" data-class="2">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000010.png" alt="El Primo" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>El Primo</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">El Primo is always in the spotlight and that&#39;s right where he wants to be! There&#39;s no audience he can&#39;t win over, except maybe his fellow performers...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000010">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000030" class="card brawler-card" data-brawler="Emz" data-rarity="4" data-class="5">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000030.png" alt="Emz" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Emz</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Emz supposedly works for her uncle Mortis at the mortuary, but she rarely makes an appearance there. She&#39;s too busy hawking her hairspray brand online.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000030">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000056" class="card brawler-card" data-brawler="Eve" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000056.png" alt="Eve" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Eve</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Eve&#39;s purpose in life is to mother and protect her precious babies! She&#39;ll do whatever it takes to find them a good home... preferably in Ruffs&#39; fur</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000056">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000054" class="card brawler-card" data-brawler="Fang" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000054.png" alt="Fang" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Fang</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Fang has absorbed so many kung-fu movies he practically lives in one. He&#39;s confident, charming, and never uses his hands if he can kick instead!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000054">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000092" class="card brawler-card" data-brawler="Finx" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000092.png" alt="Finx" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Finx</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">The owner of Starr Park&#39;s escape room, Finx is meant to help visitors complete tasks. Instead, he uses his time controlling abilities to cause mischief! Also, he LOVES cats.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000092">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000020" class="card brawler-card" data-brawler="Frank" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000020.png" alt="Frank" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Frank</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Frank is a good-natured giant who helps out at the mortuary by day and spins tunes at the Club by night. He doesn&#39;t get a lot of sleep, and it shows.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000020">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000035" class="card brawler-card" data-brawler="Gale" data-rarity="4" data-class="5">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000035.png" alt="Gale" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Gale</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Gale&#39;s job is to use his snowblower to clear the areas around Mr. P&#39;s Snowtel. Nobody mentioned anything about stopping when the guests were around...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000035">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000021" class="card brawler-card" data-brawler="Gene" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000021.png" alt="Gene" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Gene</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Most people look at Gene and see a funny little guy in a costume. What they don&#39;t see is that his personality is split between his body and his teapot.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000021">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000100" class="card brawler-card" data-brawler="Gigi" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000100.png" alt="Gigi" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Gigi</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A cursed puppet who brings an unsettling vibe, Gigi and her bonded magician&#39;s glove are never found apart. You can find her in the Oddities Shop, dancing between the bookshelves.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000100">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000101" class="card brawler-card" data-brawler="Glowy" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000101.png" alt="Glowy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Glowy</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A marine biologist working at the Starr Park aquarium, Glowy is obsessed with sea life, wanting to introduce it to as many visitors as he can. Although he might seem a bit creepy, he&#39;s actually a nice guy! Maybe.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000101">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000064" class="card brawler-card" data-brawler="Gray" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000064.png" alt="Gray" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Gray</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Gray styles himself as a character in an old silent film. He takes the act seriously but sometimes forgets to keep his mouth shut when doing finger bullets.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000064">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000050" class="card brawler-card" data-brawler="Griff" data-rarity="4" data-class="5">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000050.png" alt="Griff" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Griff</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Griff acts like a rich, successful entrepreneur, but his only business is the failing Starr Park Gift Shop. Oddly, he&#39;s never around when the bank calls.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000050">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000048" class="card brawler-card" data-brawler="Grom" data-rarity="4" data-class="4">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000048.png" alt="Grom" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Grom</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Grom is a brawny security guard with one weak point: the flashbacks he gets from his time working at a kindergarten. Those kids were merciless.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000048">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000061" class="card brawler-card" data-brawler="Gus" data-rarity="3" data-class="7">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000061.png" alt="Gus" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Gus</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Gus looks so much like a ghost child that he&#39;s often mistaken for one. Perhaps fittingly, he&#39;s an enthusiast of all things Supernatural, since he&#39;s too innocent to be scared.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000061">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000069" class="card brawler-card" data-brawler="Hank" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000069.png" alt="Hank" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Hank</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Hank is a one-shrimp, one-tank army on a mission to liberate sea life from kitchens and markets everywhere. Chefs, consider yourselves on notice!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000069">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000034" class="card brawler-card" data-brawler="Jacky" data-rarity="3" data-class="2">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000034.png" alt="Jacky" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Jacky</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Jacky is a miner who can&#39;t resist mouthing off about her wild work experiences using very colorful language! Luckily, the bad words are drowned out by the noise of her jackhammer</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000034">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000093" class="card brawler-card" data-brawler="Jae-Yong" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000093.png" alt="Jae-Yong" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Jae-Yong</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">By day, Jae-yong is your average office worker. By night, he is a karaoke GOD... or so he thinks. The jury is still out on his singing skills.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000093">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000057" class="card brawler-card" data-brawler="Janet" data-rarity="5" data-class="3">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000057.png" alt="Janet" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Janet</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Janet will do whatever it takes to reach the top! As a bonus, her performing skills come in handy for rescuing her sister Bonnie, whenever she gets into trouble.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000057">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000007" class="card brawler-card" data-brawler="Jessie" data-rarity="3" data-class="5">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000007.png" alt="Jessie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Jessie</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Jessie is a prodigy who builds guns and gadgets from parts she finds in the junkyard. Maybe one day her mother Pam will see she can fend for herself!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000007">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000087" class="card brawler-card" data-brawler="Juju" data-rarity="5" data-class="4">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000087.png" alt="Juju" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Juju</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Juju owns the Oddities Shop and is followed everywhere by her &quot;pet&quot; voodoo doll, Gris-Gris (pronounced Gregory). Although she can control the elements, Juju is also a talented toymaker who makes dolls to sell to Starr Park&#39;s many visitors.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000087">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000094" class="card brawler-card" data-brawler="Kaze" data-rarity="7" data-class="6">
+                    <div class="brawler-portrait rarity-7"><img src="img/brawlers/16000094.png" alt="Kaze" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-7">Ultra lendário</div>
+                    <h3>Kaze</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Kaze was raised to be a living weapon by her parents, but this was not the life she wanted. After escaping to Starr Park with Kenji, she can now live how she wants. However, she is still torn between the two aspects of her life, being a humble geisha and a deadly ninja.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000094">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000085" class="card brawler-card" data-brawler="Kenji" data-rarity="6" data-class="6">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000085.png" alt="Kenji" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Kenji</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">This highly skilled sushi chef has a wholesome life running his restaurant in Starr Park, but it feels like he&#39;s trying to hide something about his past... though his sushi tastes so good, nobody cares!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000085">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000076" class="card brawler-card" data-brawler="Kit" data-rarity="6" data-class="7">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000076.png" alt="Kit" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Kit</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Stuck giving autographs to his rabid fans at Starr Toon Studios, cartoony superstar Kit often daydreams of becoming relevant in the industry again, respected for his acting chops rather than his looks.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000076">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000077" class="card brawler-card" data-brawler="Larry &amp; Lawrie" data-rarity="4" data-class="4">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000077.png" alt="Larry &amp; Lawrie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Larry &amp; Lawrie</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Larry sells tickets to Starr Park visitors under the watchful eye of his twin, Lawrie. Larry loves rules, they make life easier! Lawrie doesn&#39;t love rules so much as enforcing them. They make a good team.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000077">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000023" class="card brawler-card" data-brawler="Leon" data-rarity="6" data-class="6">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000023.png" alt="Leon" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Leon</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Atira lâminas e usa seu Super para ficar invisível por alguns segundos, surpreendendo os adversários.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000023">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000081" class="card brawler-card" data-brawler="Lily" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000081.png" alt="Lily" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Lily</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A nerd at heart and a total witchcraft buff, Lily&#39;s thirst for knowledge once led her into the Enchanted Woods, where an incident involving a firefly and a carnivorous plant would change her life forever...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000081">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000053" class="card brawler-card" data-brawler="Lola" data-rarity="4" data-class="1">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000053.png" alt="Lola" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Lola</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Lola makes sure everyone knows when she enters a room. She&#39;s an expert in the fine art of causing a scene to get what she wants, and she&#39;s proud of it!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000053">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000041" class="card brawler-card" data-brawler="Lou" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000041.png" alt="Lou" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Lou</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Lou is a robot snow cone salesman who&#39;s yet to make his first sale. Being located on a snowy mountain peak might have something to do with that.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000041">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000091" class="card brawler-card" data-brawler="Lumi" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000091.png" alt="Lumi" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Lumi</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A passionate metalhead and a talented drummer, Lumi traded her drumsticks for morning stars when she got her job at Starr Park. She controls elements of ice and fire, which reflects her shy nature and her burning passion for music!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000091">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000068" class="card brawler-card" data-brawler="Maisie" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000068.png" alt="Maisie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Maisie</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Maisie works as a safety coordinator, but deep down she enjoys dangerous situations. Sometimes, it almost feels like she has a hand in creating them.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000068">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000065" class="card brawler-card" data-brawler="Mandy" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000065.png" alt="Mandy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Mandy</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Mandy runs a candy store where she dresses in costume and doles out sweet treats. She&#39;s a little too into the act and rules her candy kingdom with an iron fist.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000065">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000032" class="card brawler-card" data-brawler="Max" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000032.png" alt="Max" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Max</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Fuelled by energy drinks, Max speeds to the scene whenever someone needs help. She never sticks around long enough to do much... but she sure is fast!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000032">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000089" class="card brawler-card" data-brawler="Meeple" data-rarity="4" data-class="5">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000089.png" alt="Meeple" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Meeple</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Meeple knows the rules to every board game in existence and if you break them... Well let&#39;s just say you don&#39;t want to break them. They hate cheaters and those who break the rules. There&#39;s only one exception... Meeple themselves!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000089">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000052" class="card brawler-card" data-brawler="Meg" data-rarity="6" data-class="2">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000052.png" alt="Meg" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Meg</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Content to work behind the scenes with her trusty mecha suit, Meg takes care of real problems, while Max and Surge are out entertaining the crowds.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000052">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000078" class="card brawler-card" data-brawler="Melodie" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000078.png" alt="Melodie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Melodie</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">When it comes to Karaoke, Melodie shows no mercy. Armed with her kawaii looks and devilish set of pipes, she never fails to steal the limelight.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000078">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000075" class="card brawler-card" data-brawler="Mico" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000075.png" alt="Mico" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Mico</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Mico&#39;s the sound guy in Brawlywood, but one could be forgiven for thinking he&#39;s actually a celebrity given all the bragging and name-dropping. Hot-tempered and unstable, he cannot take a joke. Don&#39;t ever call him funny...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000075">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000097" class="card brawler-card" data-brawler="Mina" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000097.png" alt="Mina" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Mina</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Mina is a b-girl who mixes capoeira into her breakdance battles like it&#39;s second nature. She hangs out at SK8 Beats with Ollie and uses his mixtapes to practice new moves!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000097">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000084" class="card brawler-card" data-brawler="Moe" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000084.png" alt="Moe" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Moe</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Moe is a blind rat, found living in the Starr Park sewers by Grom, who then quickly adopted him! Now part of Starr Park&#39;s maintenance team, Moe uses his special digging machine, Driller, to traverse the sewer tunnels... and also cause a bit of destruction throughout the park, much to Ash&#39;s dismay.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000084">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000011" class="card brawler-card" data-brawler="Mortis" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000011.png" alt="Mortis" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Mortis</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Mortis had grand designs built around being a mortician and a vampire, but the fact that nobody is dying at Starr Park has put a huge damper on his plans.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000011">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000031" class="card brawler-card" data-brawler="Mr. P" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000031.png" alt="Mr. P" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Mr. P</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Mr. P is in over his head trying to run a hotel. He&#39;s always yelling at his employees to work faster, as if they could understand his gibberish!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000031">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000103" class="card brawler-card" data-brawler="Najia" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000103.png" alt="Najia" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Najia</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Hired by Finx to make Pyramid Quest&#39;s puzzles harder, her good nature actually led her to help those trapped by his time-warping mischief instead.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000103">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000036" class="card brawler-card" data-brawler="Nani" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000036.png" alt="Nani" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Nani</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Originally a security camera, Nani was modified to keep an eye on Jessie. Unfortunately, she can hardly keep up with the precocious girl!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000036">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000008" class="card brawler-card" data-brawler="Nita" data-rarity="2" data-class="1">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000008.png" alt="Nita" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Nita</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Nita is a ferocious child who never backs down from a fight! The teddy bear on her head serves as a warning to others: don&#39;t poke the bear.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000008">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000107" class="card brawler-card" data-brawler="Nori" data-rarity="6" data-class="6">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000107.png" alt="Nori" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Nori</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">As the child of Kenji and Kaze, Nori was always destined for great things. Being the first Brawler ever born in Starr Park has also given him extraordinary powers! He&#39;s not too bad at cooking either.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000107">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000090" class="card brawler-card" data-brawler="Ollie" data-rarity="5" data-class="2">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000090.png" alt="Ollie" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Ollie</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Ollie rides his customized hoverboard around Starr Park, grinding rails and causing trouble! A fan of old school hip hop, Ollie blasts his favorite tunes wherever he goes. His music is infectious... literally. Brawlers can&#39;t help but dance when they hear it.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000090">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000059" class="card brawler-card" data-brawler="Otis" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000059.png" alt="Otis" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Otis</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Otis is a young street artist on the come-up who works by shooting ink at the walls. Nobody knows his true identity, which only adds to his mystique!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000059">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000016" class="card brawler-card" data-brawler="Pam" data-rarity="4" data-class="7">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000016.png" alt="Pam" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Pam</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Pam handles an enormous workload at the junkyard and always gets it done! It&#39;s just a shame it keeps her away from her daughter, Jessie...</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000016">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000072" class="card brawler-card" data-brawler="Pearl" data-rarity="4" data-class="1">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000072.png" alt="Pearl" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Pearl</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Against all odds, Pearl found her way into Belle and Sam&#39;s hardened hearts thanks to her disarmingly warm nature. Besides, who can resist chocolate cookies?</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000072">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000019" class="card brawler-card" data-brawler="Penny" data-rarity="3" data-class="5">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000019.png" alt="Penny" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Penny</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Penny doesn&#39;t care about studying old maps or puzzling over sea shanty riddles. She&#39;s a pirate so she can blow stuff up and grab whatever she wants!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000019">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000099" class="card brawler-card" data-brawler="Pierce" data-rarity="6" data-class="3">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000099.png" alt="Pierce" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Pierce</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">You know pool lifeguards? Pierce is one of those. Except he shoots people instead of saving them. OK maybe he isn&#39;t like a lifeguard at all. When Buzz decides there has been too much pee in the pool, he calls in Pierce to &#39;clean up&#39;.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000099">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000015" class="card brawler-card" data-brawler="Piper" data-rarity="4" data-class="3">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000015.png" alt="Piper" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Piper</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Procure linhas de tiro abertas, mantenha distância e valorize a precisão dos disparos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Piper wants nothing more than to be the local village baker who hands out pies, cookies and other sweet treats! Just don&#39;t ask about her past.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000015">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000013" class="card brawler-card" data-brawler="Poco" data-rarity="2" data-class="7">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000013.png" alt="Poco" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Poco</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Poco believes music can change people&#39;s lives. He&#39;s so enthusiastic about it that he never stops playing, even after people ask him to!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000013">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000066" class="card brawler-card" data-brawler="R-T" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000066.png" alt="R-T" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>R-T</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">R-T is designed to be a helpful information kiosk, but he&#39;s also been given the task of monitoring all activity within Starr Park. For safety reasons, of course.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000066">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000112" class="card brawler-card" data-brawler="Rey" data-rarity="5" data-class="3">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000112.png" alt="Rey" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Rey</h3>
+
+                    <p><strong>Classe:</strong> Tiro preciso</p>
+                    <p class="brawler-desc">Marca adversários com seus ataques e causa mais dano conforme a marca se completa. Seu Super prepara disparos contra inimigos visíveis ao alcance.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000112">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000004" class="card brawler-card" data-brawler="Rico" data-rarity="3" data-class="1">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000004.png" alt="Rico" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Rico</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Rico is definitely a real space bounty hunter who tracks down the galaxy&#39;s most wanted criminals, not a gumball machine pretending to be cool.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000004">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000024" class="card brawler-card" data-brawler="Rosa" data-rarity="2" data-class="2">
+                    <div class="brawler-portrait rarity-2"><img src="img/brawlers/16000024.png" alt="Rosa" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-2">Raro</div>
+                    <h3>Rosa</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Rosa is a botanist with a strong connection to plants. She&#39;s also a boxer, and won&#39;t hesitate to punch one of her specimens if it goes out of control!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000024">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000113" class="card brawler-card" data-brawler="Ruby" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000113.png" alt="Ruby" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Ruby</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Dispara duas cartas em uma trajetória em forma de oito. Seu Super cria uma área preenchida por projéteis giratórios que atingem os inimigos.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000113">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000044" class="card brawler-card" data-brawler="Ruffs" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000044.png" alt="Ruffs" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Ruffs</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Ruffs is a loyal, highly disciplined space colonel who runs a tight ship and does everything by the book. But deep down, he just wants to be a good boy!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000044">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000060" class="card brawler-card" data-brawler="Sam" data-rarity="4" data-class="6">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000060.png" alt="Sam" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Sam</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A former factory worker turned wanted member of the Goldarm Gang, Sam is always there to ensure Belle doesn&#39;t go too far on their latest heist!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000060">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000028" class="card brawler-card" data-brawler="Sandy" data-rarity="6" data-class="5">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000028.png" alt="Sandy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Sandy</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">On the rare occasions Sandy wakes from his slumber, he tries to help his big sister Tara around their store. But it&#39;s never long before he falls asleep again.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000028">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000086" class="card brawler-card" data-brawler="Shade" data-rarity="4" data-class="6">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000086.png" alt="Shade" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Shade</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Not much is known about this mysterious pile of clothes, other than the fact it has some cool sunglasses. Discovered by Gus, Shade was given a name and now the two spooky Brawlers haunt the Ghost Station together.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000086">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000000" class="card brawler-card" data-brawler="Shelly" data-rarity="1" data-class="1">
+                    <div class="brawler-portrait rarity-1"><img src="img/brawlers/16000000.png" alt="Shelly" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-1">Inicial</div>
+                    <h3>Shelly</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Dispara rajadas com sua espingarda. Seu Super destrói coberturas e empurra os inimigos para trás.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000000">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000102" class="card brawler-card" data-brawler="Sirius" data-rarity="7" data-class="5">
+                    <div class="brawler-portrait rarity-7"><img src="img/brawlers/16000102.png" alt="Sirius" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-7">Ultra lendário</div>
+                    <h3>Sirius</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">His identity is as mysterious as his powers. He had the very first attraction at Starr Park, but rumor has it he was kicked out unfairly, and banned from ever returning. Now... he&#39;s back for REVENGE.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000102">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000005" class="card brawler-card" data-brawler="Spike" data-rarity="6" data-class="1">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000005.png" alt="Spike" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
                     <h3>Spike</h3>
-                    <p><strong>Classe:</strong> Detonador</p>
-                    <p class="brawler-desc">Este cacto simpático arremessa granadas espinhosas que explodem em várias direções, sendo letal para controlar caminhos e rotas no mapa.</p>
-                </article>
 
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Este cacto arremessa granadas que explodem em espinhos, ajudando a controlar caminhos e rotas no mapa.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000005">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000037" class="card brawler-card" data-brawler="Sprout" data-rarity="5" data-class="4">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000037.png" alt="Sprout" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Sprout</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Sprout appears to be a cute gardening robot who helps Rosa around the Biodome, but it&#39;s actually an incubator with arms and wheels for a strange pink seed!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000037">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000047" class="card brawler-card" data-brawler="Squeak" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000047.png" alt="Squeak" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Squeak</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Squeak is a blob of happy energy who loves his creator, Ruffs. He&#39;s a joy to be around, at least if you are unaware that he&#39;s made of dog slobber</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000047">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000105" class="card brawler-card" data-brawler="Starr Nova" data-rarity="5" data-class="6">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000105.png" alt="Starr Nova" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Starr Nova</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A cosplayer who believes they are the anime character Starr Nova! This can get a bit awkward, as she believes problems in the real world can *also* be solved by hitting them with a massive sword.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000105">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000045" class="card brawler-card" data-brawler="Stu" data-rarity="4" data-class="6">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000045.png" alt="Stu" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Stu</h3>
+
+                    <p><strong>Classe:</strong> Algoz</p>
+                    <p class="brawler-desc">Busque oportunidades contra inimigos vulneráveis e planeje uma rota de saída.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A little punch-drunk from too many bumps, bruises, and gasoline fumes over his long stunt performing career, Stu is a bit wobbly on his wheel these days.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000045">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000038" class="card brawler-card" data-brawler="Surge" data-rarity="6" data-class="1">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000038.png" alt="Surge" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Surge</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Surge is a souped-up soda fountain, always ready to get the party started! He&#39;s got the beats, the moves, and an endless supply of energy drinks.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000038">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000017" class="card brawler-card" data-brawler="Tara" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000017.png" alt="Tara" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Tara</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Tara has seen in the cards that great difficulties lie ahead! But don&#39;t despair... she has a terrific selection of magical trinkets for sale to help with that.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000017">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000111" class="card brawler-card" data-brawler="Thunder Frogs" data-rarity="6" data-class="4">
+                    <div class="brawler-portrait rarity-6"><img src="img/brawlers/16000111.png" alt="Thunder Frogs" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-6">Lendário</div>
+                    <h3>Thunder Frogs</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Os sapos saltam e criam uma área triangular de eletricidade. Com o Super, unem-se em um sapo gigante que pode saltar três vezes.</p>
+
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000111">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000022" class="card brawler-card" data-brawler="Tick" data-rarity="3" data-class="4">
+                    <div class="brawler-portrait rarity-3"><img src="img/brawlers/16000022.png" alt="Tick" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-3">Super-raro</div>
+                    <h3>Tick</h3>
+
+                    <p><strong>Classe:</strong> Artilharia</p>
+                    <p class="brawler-desc">Aproveite obstáculos e controle caminhos com seus ataques. Evite ficar exposto de perto.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Tick follows Penny around like a pet as she plots her next big scheme. He isn&#39;t good for much besides blowing things up, but that&#39;s usually plenty!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000022">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000096" class="card brawler-card" data-brawler="Trunk" data-rarity="4" data-class="2">
+                    <div class="brawler-portrait rarity-4"><img src="img/brawlers/16000096.png" alt="Trunk" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-4">Épico</div>
+                    <h3>Trunk</h3>
+
+                    <p><strong>Classe:</strong> Tanque</p>
+                    <p class="brawler-desc">Use a resistência para disputar espaço e proteger sua equipe. Escolha bem a hora de avançar.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Trunk is a suspiciously uncanny-looking tree. It couldn&#39;t be because Trunk is actually a colony of hyper-intelligent ants controlling a fake mechanical tree? No, that would be ridiculous.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000096">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000110" class="card brawler-card" data-brawler="Vince" data-rarity="5" data-class="1">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000110.png" alt="Vince" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Vince</h3>
+
+                    <p><strong>Classe:</strong> Destruidor</p>
+                    <p class="brawler-desc">Pressione os adversários com dano e ajude sua equipe a conquistar espaço na arena.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Vince tends to both the espresso machine and his many-legged friends, much to his customers&#39; dismay. He walks slowly around his Creepy Café, careful not to step on any of his beloved bugs. His companions, Mocha and Doppio, follow him everywhere.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000110">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000108" class="card brawler-card" data-brawler="Wendy" data-rarity="5" data-class="7">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000108.png" alt="Wendy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Wendy</h3>
+
+                    <p><strong>Classe:</strong> Suporte</p>
+                    <p class="brawler-desc">Acompanhe sua equipe e use suas habilidades para ajudar os aliados nos momentos decisivos.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">A smart scientist, with a nostalgic soul. After years working in shady corporate laboratories, she left to build Windstock and help the planet, not harm it!</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000108">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000067" class="card brawler-card" data-brawler="Willow" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000067.png" alt="Willow" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Willow</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Willow works as a gondoliera in the Swamp of Love. She gives couples in search of a romantic evening the creepiest, most unsettling time they could imagine.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000067">Ver ficha no Brawlify</a>
+                </article>
+                <article id="brawler-16000098" class="card brawler-card" data-brawler="Ziggy" data-rarity="5" data-class="5">
+                    <div class="brawler-portrait rarity-5"><img src="img/brawlers/16000098.png" alt="Ziggy" width="200" height="200" loading="lazy" decoding="async"></div>
+                    <div class="card-badge rarity-5">Mítico</div>
+                    <h3>Ziggy</h3>
+
+                    <p><strong>Classe:</strong> Controle</p>
+                    <p class="brawler-desc">Controle as rotas e os objetivos para limitar as opções de movimento dos adversários.</p>
+                    <details class="brawler-story"><summary>História original (inglês)</summary><p lang="en">Ziggy is an uber theatrical magician who excels at using electricity in his act. He&#39;s a bit full of himself, but hey, he can literally control lightning. Just remember... they&#39;re not tricks, they&#39;re illusions.</p></details>
+                    <a class="text-link" href="https://brawlify.com/brawlers/16000098">Ver ficha no Brawlify</a>
+                </article>
             </div>
         </section>
     </main>
-
-    <footer>
-        <p>&copy; 2026 Brawl Stars Guide. Desenvolvido para fãs do maior Battle Royale/MOBA Mobile.</p>
-    </footer>
-
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
 </body>
 </html>

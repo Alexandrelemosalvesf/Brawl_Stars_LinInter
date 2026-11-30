@@ -3,25 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brawl Stars Guide</title>
+    <meta name="description" content="Guia de fãs de Brawl Stars: personagens, modos, dicas e um quiz para testar seus conhecimentos.">
+    <title>Home - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
+
 </head>
 <body>
-
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header>
-        <div class="logo">
-            <h1>BRAWL STARS <span>GUIDE</span></h1>
-        </div>
-
-        <nav>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
                 <li class="has-submenu">
-                    <a href="#">Guias <span class="arrow">▼</span></a>
-                    <ul class="submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
                         <li><a href="brawlers.html">Brawlers</a></li>
                         <li><a href="dicas.html">Dicas</a></li>
                         <li><a href="tierlist.html">Tier List</a></li>
@@ -29,25 +27,26 @@
                 </li>
                 <li><a href="modos.html">Modos</a></li>
                 <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
                 <li><a href="eventos.html">Eventos</a></li>
                 <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
             </ul>
         </nav>
     </header>
-
     <section class="hero">
         <div class="hero-overlay"></div>
-        <img src="img/brawl1.jpg" alt="Banner principal do Brawl Stars" class="hero-bg">
-        <div class="hero-text">
-            <h2>Domine o Brawl Stars</h2>
-            <p>Dicas, curiosidades e as melhores estratégias para você subir de rank e detonar na arena!</p>
-            <a href="#experiencia" class="btn-action">Iniciar Jornada</a>
-        </div>
+        <img src="img/brawl1.jpg" alt="Banner principal do Brawl Stars" class="hero-bg" fetchpriority="high">
+        <div class="hero-text"><h2>Domine o Brawl Stars</h2><p>Dicas, curiosidades e estratégias para você subir de rank e detonar na arena!</p><a href="#experiencia" class="btn-action">Iniciar Jornada</a></div>
     </section>
-
-    <main>
-        <section id="experiencia" class="game-experience">
-            <div class="experience-content">
-                <h2>Como é a Experiência de Jogo?</h2>
-                <p>
-                    Brawl Stars é um jogo de ação multiplayer de ritmo acelerado desenvolvido pela Supercell. Desde o momento em que você pisa na arena, a dinâmica é elet
+    <main id="conteudo">
+        <section id="experiencia" class="game-experience"><div class="experience-content"><h2>Como é a Experiência de Jogo?</h2><p>Brawl Stars é um jogo de ação multiplayer de ritmo acelerado desenvolvido pela Supercell. Cada partida combina reflexos, estratégia e trabalho em equipe em arenas cheias de desafios.</p><p>Experimente diferentes brawlers, aprenda os objetivos de cada modo e encontre o estilo que combina com você. Este guia reúne personagens, dicas e curiosidades para acompanhar sua jornada.</p><a class="text-link" href="modos.html">Conheça os modos de jogo</a></div></section>
+        <section class="cards-section"><h2 class="section-title">Prepare-se para a arena</h2><div class="cards-container">
+            <article class="card home-card"><img src="img/brawlers/16000023.png" alt="Leon" width="140" height="140" loading="lazy"><h3>Encontre seu brawler</h3><p>Explore 111 personagens, suas raridades e classes. Busque seu favorito na galeria.</p><a class="text-link" href="brawlers.html">Explorar brawlers</a></article>
+            <article class="card home-card"><img src="img/modos/48000005.png" alt="Ícone do Fute-Brawl" width="140" height="140" loading="lazy"><h3>Jogue com estratégia</h3><p>Entenda os objetivos da arena e veja dicas para ajudar sua equipe a vencer.</p><a class="text-link" href="dicas.html">Ver dicas de jogo</a></article>
+            <article class="card home-card"><img src="img/brawlers/16000005.png" alt="Spike" width="140" height="140" loading="lazy"><h3>Aceite o desafio</h3><p>Teste seus conhecimentos no quiz de Brawl Stars e descubra sua pontuação.</p><a class="text-link" href="quiz.html">Jogar o quiz</a></article>
+        </div></section>
+    </main>
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
+</body>
+</html>

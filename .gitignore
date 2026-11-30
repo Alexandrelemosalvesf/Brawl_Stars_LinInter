@@ -1,0 +1,6 @@
+# Arquivos locais do Visual Studio e capturas geradas nos testes.
+/.vs/
+/artifacts/
+
+# Dependências opcionais de desenvolvimento.
+/node_modules/

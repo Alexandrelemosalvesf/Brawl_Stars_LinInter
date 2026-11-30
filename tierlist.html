@@ -3,63 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tier List</title>
+    <meta name="description" content="Guia de fãs de Brawl Stars: personagens, modos, dicas e um quiz para testar seus conhecimentos.">
+    <title>Tier List - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
+
 </head>
 <body>
-
-<header>
-
-    <div class="logo">
-        <h1>TIER LIST</h1>
-    </div>
-
-    <nav>
-        <ul class="menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="brawlers.html">Brawlers</a></li>
-            <li><a href="eventos.html">Eventos</a></li>
-            <li><a href="contato.html">Contato</a></li>
-        </ul>
-    </nav>
-
-</header>
-
-<main>
-
-<section class="listas">
-
-    <h2>Tier S</h2>
-
-    <ul>
-        <li>Leon</li>
-        <li>Spike</li>
-        <li>Surge</li>
-    </ul>
-
-    <h2>Tier A</h2>
-
-    <ul>
-        <li>Colt</li>
-        <li>Jessie</li>
-        <li>Max</li>
-    </ul>
-
-    <h2>Tier B</h2>
-
-    <ul>
-        <li>Bull</li>
-        <li>Shelly</li>
-        <li>Nita</li>
-    </ul>
-
-</section>
-
-</main>
-
-<footer>
-    <p>Atualizado com o meta recente.</p>
-</footer>
-
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
+            <ul class="menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
+                        <li><a href="brawlers.html">Brawlers</a></li>
+                        <li><a href="dicas.html">Dicas</a></li>
+                        <li><a href="tierlist.html" aria-current="page">Tier List</a></li>
+                    </ul>
+                </li>
+                <li><a href="modos.html">Modos</a></li>
+                <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="conteudo">
+        <section class="cards-section tier-section">
+            <h2 class="section-title">Tier List da Arena</h2>
+            <p class="section-intro">Uma seleção para começar a explorar diferentes estilos de jogo.</p>
+            <div class="notice tier-note"><strong>Como ler esta lista:</strong> esta seleção editorial é um ponto de partida para explorar os brawlers. S destaca os favoritos do guia, A reúne boas opções e B traz escolhas situacionais. Mapas, balanceamentos e a composição da equipe mudam a força de cada personagem.</div>
+            <div class="tier-board">
+                <section class="tier-row tier-s" aria-labelledby="tier-S">
+                    <div class="tier-label"><h3 id="tier-S">Tier S</h3><p>Destaques do guia</p></div>
+                    <ul class="tier-brawlers"><li><a href="brawlers.html#brawler-16000023"><img src="img/brawlers/16000023.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Leon</span></a></li><li><a href="brawlers.html#brawler-16000005"><img src="img/brawlers/16000005.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Spike</span></a></li><li><a href="brawlers.html#brawler-16000038"><img src="img/brawlers/16000038.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Surge</span></a></li></ul>
+                </section>
+                <section class="tier-row tier-a" aria-labelledby="tier-A">
+                    <div class="tier-label"><h3 id="tier-A">Tier A</h3><p>Boas opções para explorar</p></div>
+                    <ul class="tier-brawlers"><li><a href="brawlers.html#brawler-16000001"><img src="img/brawlers/16000001.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Colt</span></a></li><li><a href="brawlers.html#brawler-16000007"><img src="img/brawlers/16000007.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Jessie</span></a></li><li><a href="brawlers.html#brawler-16000032"><img src="img/brawlers/16000032.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Max</span></a></li></ul>
+                </section>
+                <section class="tier-row tier-b" aria-labelledby="tier-B">
+                    <div class="tier-label"><h3 id="tier-B">Tier B</h3><p>Escolhas situacionais</p></div>
+                    <ul class="tier-brawlers"><li><a href="brawlers.html#brawler-16000002"><img src="img/brawlers/16000002.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Bull</span></a></li><li><a href="brawlers.html#brawler-16000000"><img src="img/brawlers/16000000.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Shelly</span></a></li><li><a href="brawlers.html#brawler-16000008"><img src="img/brawlers/16000008.png" alt="" width="100" height="100" loading="lazy" decoding="async"><span>Nita</span></a></li></ul>
+                </section>
+            </div>
+            <a class="btn-action" href="brawlers.html">Explorar todos os brawlers</a>
+        </section>
+    </main>
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
 </body>
 </html>

@@ -6,19 +6,19 @@
     <title>Contato - Brawl Stars Guide</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="js/site.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
     <header>
-        <div class="logo">
-            <h1>BRAWL STARS <span>GUIDE</span></h1>
-        </div>
-        <nav>
+        <div class="logo"><h1>BRAWL STARS <span>GUIDE</span></h1></div>
+        <nav aria-label="Navegação principal">
             <ul class="menu">
                 <li><a href="index.html">Home</a></li>
                 <li class="has-submenu">
-                    <a href="#">Guias <span class="arrow">▼</span></a>
-                    <ul class="submenu">
+                    <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="guides-menu">Guias <span class="arrow" aria-hidden="true">▼</span></button>
+                    <ul class="submenu" id="guides-menu">
                         <li><a href="brawlers.html">Brawlers</a></li>
                         <li><a href="dicas.html">Dicas</a></li>
                         <li><a href="tierlist.html">Tier List</a></li>
@@ -26,17 +26,19 @@
                 </li>
                 <li><a href="modos.html">Modos</a></li>
                 <li><a href="curiosidades.html">Curiosidades</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
                 <li><a href="eventos.html">Eventos</a></li>
-                <li><a href="contato.html">Contato</a></li>
+                <li><a href="contato.html" aria-current="page">Contato</a></li>
+                <li><a href="login.html" data-login-link>Entrar</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="conteudo">
         <section class="game-experience">
             <div class="experience-content">
                 <h2>Integrantes do Grupo</h2>
-                
+
                 <div class="profile-card">
                     <div class="profile-info">
                         <p><strong>Nome:</strong> Alexandre Lemos</p>
@@ -49,9 +51,7 @@
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Brawl Stars Guide. Contato para fins educacionais e de fã-clube.</p>
-    </footer>
+    <footer><p>&copy; 2026 Brawl Stars Guide. Projeto educacional feito por fãs.</p><p>Conteúdo não oficial, sem vínculo com a Supercell. Imagens: <a href="https://github.com/Brawlify/CDN">Brawlify / Supercell</a>.</p></footer>
 
 </body>
 </html>

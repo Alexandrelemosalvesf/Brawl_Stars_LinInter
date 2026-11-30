@@ -279,10 +279,164 @@ header {
 
 .card p {
     color: #94a3b8;
-    font-size: 0.95rem}
-    /* Correção do seletor card p existente */
-.card p {
-    color: #94a3b8;
     font-size: 0.95rem;
+}
+
+/* Elementos compartilhados e navegação responsiva. */
+[hidden] { display: none !important; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img { max-width: 100%; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: #93c5fd; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 4px;
+}
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 2000; background: #facc15; color: #111827; padding: 12px 20px; font-weight: 700; }
+.skip-link:focus { top: 10px; }
+.menu { flex-wrap: wrap; gap: 8px 12px; }
+.menu a, .submenu-toggle { font-size: 0.95rem; padding: 8px 12px; }
+.submenu-toggle {
+    display: flex; align-items: center; min-height: 44px; border: 0; border-radius: 8px;
+    color: #e2e8f0; background: transparent; font-weight: 700; text-transform: uppercase;
+}
+.menu a[aria-current="page"], .submenu-toggle:hover, .submenu-toggle[aria-expanded="true"] { background: #facc15; color: #111827; }
+.has-submenu:focus-within .submenu, .has-submenu.is-open .submenu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.has-submenu.is-closed .submenu { opacity: 0; visibility: hidden; }
+.submenu { z-index: 10; }
+.menu a { min-height: 44px; }
+.page-hero { height: 40vh; min-height: 280px; max-height: 430px; }
+.page-hero .hero-text h2 { font-size: 3rem; }
+.section-intro { max-width: 720px; margin: -15px auto 24px; color: #cbd5e1; font-size: 1.05rem; }
+.source-note { color: #a8b6ca; font-size: 0.875rem; margin: 18px 0 28px; }
+.text-link { display: inline-block; font-weight: 700; margin-top: 20px; text-underline-offset: 4px; }
+.card p { color: #b7c4d6; font-size: 1rem; }
+.cards-container { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.styled-list { padding-left: 22px; color: #cbd5e1; }
+.styled-list li + li { margin-top: 18px; }
+.border-red { border-left-color: #ef4444; }
+.border-red h2 { color: #f87171; }
+.eyebrow { text-transform: uppercase; font-size: 0.875rem !important; font-weight: 700; letter-spacing: 1px; color: #facc15 !important; }
+.notice { padding: 18px; border-left: 4px solid #facc15; border-radius: 8px; background: #1e293b; color: #e2e8f0; text-align: left; }
+footer { margin-top: 40px; padding: 30px 20px; background: #111827; text-align: center; color: #a8b6ca; border-top: 1px solid #334155; }
+footer p + p { margin-top: 8px; font-size: 0.875rem; }
+section[id], article[id] { scroll-margin-top: 200px; }
+
+/* Galeria e filtros: os cards continuam disponíveis sem JavaScript. */
+.filter-panel { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; background: #111827; border: 1px solid #334155; padding: 24px; border-radius: 16px; text-align: left; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.filter-panel .field { flex: 1 1 170px; }
+.filter-panel .field:first-child { flex-grow: 2; }
+.field label { font-weight: 700; color: #e2e8f0; }
+.field input, .field select { width: 100%; min-height: 48px; border: 2px solid #64748b; border-radius: 8px; padding: 10px 12px; color: #fff; background: #0b0f19; color-scheme: dark; }
+.field input::placeholder { color: #a8b6ca; }
+.button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 8px; padding: 10px 18px; font-weight: 700; text-decoration: none; text-align: center; }
+.button-primary { border: 2px solid #facc15; border-bottom: 5px solid #ca8a04; background: #facc15; color: #111827; }
+.button-primary:hover { background: #fde047; }
+.button-secondary { border: 2px solid #64748b; background: #1e293b; color: #fff; }
+.button-secondary:hover { border-color: #facc15; }
+.button-primary:disabled { opacity: 0.6; cursor: wait; }
+.result-count { margin: 24px 0; text-align: left; font-weight: 700; color: #facc15; }
+.brawlers-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); align-items: start; }
+.brawler-card { padding: 22px; }
+.brawler-portrait { display: flex; justify-content: center; background: radial-gradient(ellipse at center, #334155, #111827); padding: 12px; border-radius: 12px; margin-bottom: 18px; border: 1px solid var(--rarity-color, #64748b); }
+.brawler-portrait img { width: 160px; height: 160px; object-fit: contain; }
+.card-badge { display: inline-block; border: 1px solid var(--rarity-color); color: var(--rarity-color); border-radius: 50px; font-size: 0.875rem; font-weight: 700; padding: 3px 10px; margin-bottom: 12px; }
+.rarity-1 { --rarity-color: #b9eaff; }
+.rarity-2 { --rarity-color: #68fd58; }
+.rarity-3 { --rarity-color: #5ab3ff; }
+.rarity-4 { --rarity-color: #e18aff; }
+.rarity-5 { --rarity-color: #ff8c9a; }
+.rarity-6 { --rarity-color: #fff11e; }
+.rarity-7 { --rarity-color: #e1fb2a; }
+.brawler-desc { margin-top: 12px; }
+.brawler-story { margin-top: 16px; color: #cbd5e1; }
+.brawler-story summary { cursor: pointer; font-size: 0.875rem; color: #93c5fd; }
+.brawler-story p { margin-top: 10px; }
+.brawler-card .text-link { font-size: 0.875rem; }
+.archive-label { color: #facc15 !important; margin-bottom: 10px; font-size: 0.875rem !important; }
+
+/* Modos com ícones locais e a mesma linguagem visual da galeria. */
+.mode-art { display: flex; justify-content: center; align-items: center; min-height: 170px; margin: -8px -4px 22px; border-radius: 12px; background: radial-gradient(ellipse at center, #354583, #172033); }
+.mode-art img { width: 110px; height: 110px; object-fit: contain; }
+.mode-card .eyebrow { margin-bottom: 10px; }
+.mode-card .mode-tip { margin-top: 20px; padding-top: 16px; border-top: 1px solid #334155; color: #dbeafe; }
+.home-card img { display: block; object-fit: contain; margin: 0 auto 20px; }
+
+/* Tier list editorial do guia. */
+.tier-note { margin: 0 0 32px; }
+.tier-board { display: grid; gap: 18px; margin-bottom: 32px; }
+.tier-row { display: grid; grid-template-columns: 190px 1fr; border: 2px solid var(--tier-color); background: #111827; border-radius: 16px; overflow: hidden; text-align: left; }
+.tier-s { --tier-color: #f87171; }
+.tier-a { --tier-color: #facc15; }
+.tier-b { --tier-color: #60a5fa; }
+.tier-label { background: var(--tier-color); color: #0b0f19; padding: 24px; display: flex; flex-direction: column; justify-content: center; }
+.tier-label h3 { font-family: 'Luckiest Guy', cursive; font-size: 2.3rem; }
+.tier-label p { font-weight: 700; }
+.tier-brawlers { display: flex; flex-wrap: wrap; list-style: none; align-items: center; gap: 20px; padding: 24px; }
+.tier-brawlers a { display: flex; flex-direction: column; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; }
+.tier-brawlers a:hover { color: #facc15; }
+.tier-brawlers img { width: 100px; height: 100px; object-fit: contain; }
+
+/* Conta local de demonstração. */
+.account-section { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 50px; max-width: 1050px; margin: 70px auto; padding: 0 24px; align-items: start; }
+.account-intro { padding-top: 32px; }
+.account-intro .section-title { font-size: 3rem; margin: 16px 0 20px; }
+.account-intro > p { color: #cbd5e1; }
+.account-intro img { display: block; margin: 32px auto; width: 200px; height: 200px; }
+.account-panel { min-width: 0; border: 2px solid #334155; border-top: 4px solid #facc15; background: #111827; border-radius: 16px; padding: 30px; }
+.account-panel .notice { font-size: 0.875rem; }
+.account-tabs { display: flex; gap: 10px; margin: 24px 0; }
+.account-tabs button { flex: 1; }
+.account-tabs [aria-pressed="true"] { border-color: #facc15; color: #facc15; }
+.account-panel h3 { margin: 20px 0; font-size: 1.35rem; overflow-wrap: anywhere; }
+.account-panel form .field { margin-bottom: 18px; }
+.field small { color: #a8b6ca; font-size: 0.875rem; }
+.account-panel form .button-primary { width: 100%; margin-top: 6px; }
+.form-message { margin-top: 20px; color: #86efac; overflow-wrap: anywhere; }
+.form-error { color: #fda4af; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+#account-email { overflow-wrap: anywhere; color: #cbd5e1; margin-bottom: 12px; }
+
+@media (max-width: 800px) {
+    header { padding: 18px 3%; }
+    .logo h1 { font-size: 2rem; margin-bottom: 12px; }
+    .menu { gap: 4px; }
+    .menu a, .submenu-toggle { font-size: 0.875rem; padding: 8px 10px; }
+    .account-section { grid-template-columns: 1fr; gap: 24px; margin: 36px auto; }
+    .account-intro { text-align: center; padding-top: 0; }
+    .account-intro img { width: 120px; height: 120px; margin: 20px auto 0; }
+}
+@media (max-width: 600px) {
+    header { position: relative; }
+    .logo h1 { font-size: 1.65rem; letter-spacing: 1px; }
+    .menu a, .submenu-toggle { font-size: 0.875rem; padding: 8px; }
+    .hero { min-height: 370px; height: 65vh; max-height: 570px; }
+    .hero-text h2 { font-size: 2.7rem; }
+    .hero-text p { font-size: 1.05rem; }
+    .page-hero { height: 320px; min-height: 320px; }
+    .page-hero .hero-text h2 { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .cards-section, .game-experience { margin: 40px auto; }
+    .experience-content { padding: 26px; }
+    .experience-content h2 { font-size: 1.8rem; }
+    .filter-panel { padding: 18px; }
+    .filter-panel .button-secondary { width: 100%; }
+    .card:hover { transform: none; }
+    .tier-row { grid-template-columns: 1fr; }
+    .tier-label { padding: 16px 20px; }
+    .tier-label h3 { font-size: 1.8rem; }
+    .tier-brawlers { gap: 16px; padding: 20px 14px; justify-content: center; }
+    .tier-brawlers img { width: 72px; height: 72px; }
+    .account-section { padding: 0 16px; }
+    .account-panel { padding: 20px; }
+    .account-intro .section-title { font-size: 2.4rem; }
+    section[id], article[id] { scroll-margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
